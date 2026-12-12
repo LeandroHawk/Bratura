@@ -46,10 +46,10 @@ one document. Bratura is the same ticket, with the way to each document.
 
 | | | |
 |---|---|---|
-| **Room 1** | **Your portfolio** | Photos, links, documents or audio, told whatever way is easiest. The AI arranges them into a dated timeline, and every activity keeps its proof. |
+| **Room 1** | **Your portfolio** | Experiences and projects, entered once, form a dated timeline with links and references to photos, documents or audio. |
 | **Room 2** | **The right calls** | The portfolio is the profile, matched against open calls, festivals and fairs: *eligible*, *almost eligible* or *not eligible*, always with the reason. |
-| **Room 3** | **What is missing** | Amount, deadline, who can apply and which documents, in plain language. Missing a SICAB or a CCMEI? Bratura shows where and how to get it. |
-| **Room 4** | **Ready to apply** | The portfolio in the format each call asks for, texts suggested only from the creator's own work, the document checklist, and a reminder by e-mail and Telegram before the deadline. |
+| **Room 3** | **What is missing** | Amount, deadline, who can apply and which documents, in plain language, split into "to apply" and "if selected". *Next:* where and how to get a missing SICAB or CCMEI. |
+| **Room 4** | **Ready to apply** | The portfolio and CV, printed from the experiences entered. *Next:* the portfolio in the format each call asks for, texts suggested only from the creator's own work, and a reminder by e-mail, Telegram or WhatsApp before the deadline. |
 
 ### Nothing is made up
 
@@ -73,11 +73,16 @@ and from organizations serving multiple creators or distributing cultural funds:
 
 | Seat | Who | How they pay |
 |---|---|---|
-| **General admission · Free** | Independent creators and beginners | **R$ 0, always:** guided portfolio, eligibility radar, document checklists and local calls |
-| **Front row · Freemium Pro** | Active artists and independent producers | **Pay-per-call** (on-demand application kit) or **Pro subscription** for unlimited call adaptations and post-award checklists |
-| **Row A · Main B2B revenue** | Associations, cooperatives and production houses | **Monthly/annual subscription** per managed portfolio tier, with a multi-profile panel to submit and track many creators at once |
-| **Row B · B2G expansion** | City culture departments and public bodies | **Annual contract:** fuller applications, fewer disqualified ones, and a live map of local cultural demand |
-| **Box seats · Phase 2** | Sponsoring companies and post-award partners | **Subscription** to match verified projects for tax-incentive laws (Rouanet / ProAC), plus opt-in referrals (MEI accounting, business accounts) after selection |
+| **General admission · Free** | Independent creators and beginners | **R$ 0, always:** portfolio with a link, the calls they qualify for, what is missing and how to get it, deadline alerts |
+| **Front row · Freemium Pro** | Active artists and independent producers | **Pay-per-call** (on-demand application kit) or **Pro subscription** for every call and the post-award checklists, by Pix or card through AbacatePay |
+| **Row A · Planned** | Associations, cooperatives and production houses | **Subscription** by number of profiles, with a panel to submit and track many creators at once |
+| **Row B · Planned** | City culture departments and public bodies | **Annual contract:** fuller applications, fewer disqualified ones, and a map of local cultural demand; small towns first |
+| **Box seats · Planned** | Sponsoring companies and post-award partners | **Annual contract** to find organized projects for tax-incentive laws (Rouanet / ProAC); partners **per referral** (MEI accounting, business accounts) after selection, only when the creator clicks |
+
+Today only the creators' demo exists; every organization panel is planned. The landing shows all
+the seats and marks the planned ones, and organizations have their own page,
+[Bratura para organizações](https://bratura.vercel.app/organizacoes), where the panels start at
+R$ 199 a month, up to annual contracts.
 
 ## Where the calls come from
 
@@ -100,12 +105,12 @@ Dona Maria.
 ## How it is built
 
 **Live today**, in Portuguese and English, on real calls read from official sources: the landing
-page, sign-in and sign-up as a browser demo, the portfolio, the call lists (*eligible*, *almost*,
+page (with the first creators who tried it), the page for organizations, sign-in and sign-up as a browser demo, the portfolio, the call lists (*eligible*, *almost*,
 *all*) and each call's requirements crossed with the portfolio, plus the design system and its
 `/design` reference. Behind them, the Convex backend: ingestion, extraction, matching, the
 notification outbox with Telegram delivery, and AbacatePay billing for the organization panel.
 **Next:** the application kit, real sign-in with WorkOS, the creator plans, the Telegram bot that
-answers, e-mail alerts.
+answers, e-mail alerts, WhatsApp.
 
 ```
  Web (Next.js) ───┐                       ┌── Mapas Culturais APIs
@@ -159,23 +164,58 @@ pnpm dev        # http://localhost:6767, Portuguese at / and English at /en
 pnpm check      # lint, typecheck, tests and build: what CI runs
 ```
 
-The backend runs on Convex ([`packages/backend/AGENTS.md`](packages/backend/AGENTS.md)); its keys
-(Firecrawl, Gemini, Telegram, AbacatePay) live in the Convex deployment, the web's in Vercel
-([`apps/web/.env.example`](apps/web/.env.example)). Never in the repo.
+The backend runs on Convex ([`packages/backend/AGENTS.md`](packages/backend/AGENTS.md)).
+
+### Environment variables
+
+No value is ever committed. The web reads one variable from `.env.local` (Vercel in production);
+the backend's keys live **in the Convex deployment**, set with `pnpm exec convex env set NAME`
+(no value: it prompts, so the key stays out of shell history; `--prod` for production). A function
+that needs a missing one throws naming it (`packages/backend/convex/lib/env.ts`).
+
+| Variable | Where | Needed for | Required |
+|---|---|---|---|
+| `NEXT_PUBLIC_CONVEX_URL` | `apps/web/.env.local`, Vercel | the call screens and the landing's calls | yes |
+| `CONVEX_DEPLOYMENT`, `CONVEX_URL`, `CONVEX_SITE_URL` | `packages/backend/.env.local`, written by `pnpm convex` | which deployment this checkout talks to | written for you |
+| `FIRECRAWL_API_KEY` | Convex deployment | reading call pages and PDFs | for ingestion |
+| `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY` | Convex deployment | extraction (any OpenAI-format provider; we use Gemini) | for extraction |
+| `TELEGRAM_BOT_TOKEN` | Convex deployment | Telegram alerts | no: deliveries stop as `notConfigured` |
+| `ABACATE_PAY_API_KEY`, `ABACATE_PAY_PRODUCT_ID`, `ABACATE_PAY_WEBHOOK_SECRET` | Convex deployment | the paid panel and its webhook | for billing |
+| `ABACATE_PAY_COMPLETION_URL` | Convex deployment | where checkout returns | no |
+
+Templates with the commands to create and check each key:
+[`apps/web/.env.example`](apps/web/.env.example) and
+[`packages/backend/.env.example`](packages/backend/.env.example).
+
+### Checking a deployment
+
+`packages/backend/convex/_generated/` is written by the Convex CLI and committed, never edited by
+hand: `tsc` checks every call from the web and the backend against it in CI, so a function renamed
+or reshaped without regenerating fails `pnpm check`. `pnpm convex` (or `pnpm exec convex deploy`)
+rewrites it. After a deploy, against that deployment:
+
+```bash
+cd packages/backend
+pnpm exec convex env list                                      # every name is set (prints values)
+pnpm exec convex run telegram:checkTelegramCredentials '{}'    # the bot token works
+pnpm exec convex run extraction:checkLlmCredentials '{}'       # the LLM key works (one call)
+```
 
 ## Other ways to visit: accessibility
 
-Planned after the essentials, if the deadline allows:
+Planned after the essentials:
 
 - **Libras** with [VLibras](https://www.gov.br/governodigital/pt-br/vlibras), the federal
   government's free, open-source widget: an avatar signs the text the reader selects. Loaded only
   on Portuguese pages, and only when asked for.
 - **Listen:** a button on each part that matters reads it aloud with the device's own voice (Web
   Speech API), for people who see the page but find reading hard. No cost, nothing to install.
-- **Telegram** as a second way in: one backend, two doors (the site and Telegram). For someone
-  already signed up with a portfolio: the alert of a new call they are eligible for, what is
-  missing and the deadline, in an app they already use. The delivery is built; what triggers each
+- **Telegram** as a second way in: one backend, several doors (the site, Telegram, later
+  WhatsApp). For someone already signed up with a portfolio: the alert of a new call they are
+  eligible for, what is missing and the deadline, in an app they already use. The delivery is built; what triggers each
   alert and the bot that answers come next.
+- **WhatsApp**, a third door, all of it still to build: the same alerts as Telegram, then sending
+  photos and audio to the portfolio from the chat.
 
 ## Team
 
@@ -183,7 +223,7 @@ Planned after the essentials, if the deadline allows:
 |---|---|---|
 | **Atilio Costa** | Product owner | The idea, product insights, research inputs, business model and monetization |
 | **João Souza** | Tech lead | Repository foundation (front-end patterns, the contract, the tools we use), ingestion and extraction, the data |
-| **Leandro Felix** | Front end | Sign-in, portfolio, call screens and matching, the landing |
+| **Leandro Felix** | Front end and matching | Sign-in, portfolio, call screens, the landing, and the matching rules that compare a portfolio with each call |
 | **Kaik Maiorquino** | Integrations developer | Telegram alerts, AbacatePay billing, sign-in |
 
 Authorship, originality and the use of AI are in the [manifesto](MANIFEST.md).
