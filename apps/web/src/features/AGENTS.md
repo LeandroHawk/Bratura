@@ -22,7 +22,7 @@ features/
                                portfolio-section-ids.ts
     content/                   names several features show: profile types, cultural areas,
                                a call's flags (closing soon, new),
-                               document kinds, states
+                               document kinds, states, the organization plans
     data/                      demoStore.ts: the creator, portfolio and saved calls kept in the
                                browser until Convex has them (see below)
                                demoFileStore.ts: IndexedDB bytes, read only by demoStore (lint)
@@ -32,6 +32,8 @@ features/
                                (text → contract value), format (amounts; dates use shared calendar)
   landing/  not-found/  route-error/  styleguide/
   account/                     sign-up and sign-in
+  organizations/               Bratura for organizations: associations, culture departments,
+                               sponsors
   portfolio/                   the cultural portfolio: profile, experiences, projects, documents
   call-notices/                the calls matched to the portfolio and every call: one screen,
                                two views, sections filters/, board/ (the cards on cork), details/
@@ -79,11 +81,15 @@ The landing today:
 ```
 landing/pages/              Landing.page.tsx fits the sections, in page order
   sections/hero/            the promise and an example call
+  sections/first-testers/   real creators who used it, their seals beside their stories, and how
+                            we reached them
   sections/call-highlights/ three real calls, as scrolls pinned to the lobby's notice board
   sections/how-it-works/    the product flow as four museum rooms
   sections/why-it-matters/  the problem, as a call's ticket without and with Bratura
-  sections/business-model/  who uses and who pays, as a theatre: stage, curtains, audience
-  sections/future-plans/    other ways to visit, as a floor plan: two entrances, one building
+  sections/business-model/  who uses and who pays, as a theatre: stage, curtains, audience;
+                            organizations link to their own page
+  sections/future-plans/    other ways to visit, as a floor plan: one building, the site's door
+                            and the planned chat apps' doors
   sections/common/          what two sections share: section frames and ids, the wall label,
                             the room label, a rubber stamp's ink
 ```
@@ -144,7 +150,8 @@ and its result list over 4; this layout is the fix they measured.
   and keyboard never see it, screen readers read it inconsistently); acronyms are spelled out on
   first use ("registro de artesão (SICAB)", "Certificado de MEI (CCMEI)").
 - **No number on a page without a source**: an example call or a business model shows no R$ value
-  that is not sourced (the pitch carries the numbers).
+  that is not sourced. Prices are the team's and appear only on `/organizacoes`, as the pitch
+  states them; the landing shows none.
 - **Check at 390px, 768px and desktop, in both themes**, before calling a screen done.
 
 ## Names

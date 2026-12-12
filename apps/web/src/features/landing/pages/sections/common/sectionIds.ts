@@ -6,6 +6,7 @@ export const SECTION_IDS = {
   hero: 'hero',
   callHighlights: 'editais',
   howItWorks: 'como-funciona',
+  firstTesters: 'quem-testou',
   whyItMatters: 'por-que',
   businessModel: 'modelo-de-negocio',
   futurePlans: 'outras-formas',

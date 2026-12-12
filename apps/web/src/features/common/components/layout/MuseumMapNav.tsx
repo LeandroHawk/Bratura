@@ -29,6 +29,7 @@ export function MuseumMapNav({ locale, path }: { locale: Locale; path?: SitePath
     [ROUTES.home]: map.lobby,
     [ROUTES.signUp]: appContent.signUp,
     [ROUTES.signIn]: appContent.signIn,
+    [ROUTES.forOrganizations]: map.organizations,
   };
   const groundFloor: Room[] = PUBLIC_PATHS.map((publicPath) => ({
     path: publicPath,

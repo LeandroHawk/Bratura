@@ -70,11 +70,11 @@ export function HangingSign({
         <span className="bt-sign-turn">
           <span className={`bt-sign-faces ${turned ? 'is-turned' : ''}`}>
             <span className="bt-sign-board">
-              <span className="bt-sign-label">{front.label}</span>
+              <span className="bt-sign-label">{front.label}</span>{' '}
               <span className="bt-sign-hint">{front.hint}</span>
-            </span>
+            </span>{' '}
             <span className="bt-sign-board is-back" lang={back.lang} aria-hidden="true">
-              <span className="bt-sign-label">{back.label}</span>
+              <span className="bt-sign-label">{back.label}</span>{' '}
               <span className="bt-sign-hint">{back.hint}</span>
             </span>
           </span>

@@ -3,7 +3,7 @@ import {
   ianaTimeZone,
   type IanaTimeZone,
 } from '@bratura/shared/primitives/code/time/time-zone/fields';
-import { describe, expect, test } from 'vitest';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
 import { internal } from './_generated/api';
 import type { Id } from './_generated/dataModel';
 import schema from './schema';
@@ -11,6 +11,15 @@ import { modules } from './test.setup';
 import { federalMapasSource } from './model/sources/registry';
 
 const recordCallNotice = internal.callNotices.recordCallNotice;
+
+// The fixtures carry fixed dates: the clock is pinned before the listing's close, or "open"
+// turns into "closed" once the real date passes it.
+beforeEach(() => {
+  vi.useFakeTimers({ now: Date.UTC(2026, 10, 15), toFake: ['Date'] });
+});
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 const inFortaleza = (at: number, precision: 'day' | 'minute') => ({
   at,

@@ -8,7 +8,7 @@ catalog:
   '@types/react': ^19.3.0
   '@types/react-dom': ^19.3.0
   convex: 1.48.0
-  convex-helpers: 0.1.131
+  convex-helpers: 0.1.132
   eslint: ^9.39.5
   react: ^19.3.1
   react-dom: ^19.3.1
@@ -21,3 +21,9 @@ catalog:
 # convex) is denied: its script only verifies the platform binary, which pnpm already installs.
 allowBuilds:
   esbuild: false
+
+# Patched transitive versions `pnpm audit` asked for (2026-12-12): ws under the Convex client,
+# cross-spawn under eslint (dev only). Drop an entry once its parent ships the fix.
+overrides:
+  ws@>=8.0.0 <8.23.0: 8.23.0
+  cross-spawn@>=7.0.0 <7.1.1: 7.1.1

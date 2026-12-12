@@ -65,7 +65,7 @@ export function CallNoticeCard({
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone={STATUS_TONE[status]} variant="dot">
             {labels.status[status]}
-          </Badge>
+          </Badge>{' '}
           <Badge tone={CLASSIFICATION_TONE[classification]}>
             {labels.classification[classification]}
           </Badge>

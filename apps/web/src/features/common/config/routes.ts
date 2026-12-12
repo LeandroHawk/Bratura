@@ -9,7 +9,13 @@ export const ROUTES = {
   matches: '/compatibilidade',
   callNotices: '/editais',
   designSystem: '/design',
+  forOrganizations: '/organizacoes',
 } as const satisfies Record<string, SitePath>;
 
 /** The pages open to a visitor: the sitemap lists them, the phone map's ground floor shows them. */
-export const PUBLIC_PATHS = [ROUTES.home, ROUTES.signUp, ROUTES.signIn] as const;
+export const PUBLIC_PATHS = [
+  ROUTES.home,
+  ROUTES.signUp,
+  ROUTES.signIn,
+  ROUTES.forOrganizations,
+] as const;

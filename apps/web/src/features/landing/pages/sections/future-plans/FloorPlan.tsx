@@ -1,9 +1,10 @@
+import { Fragment } from 'react';
 import type { Locale } from '@bratura/shared/primitives/external/locale/enum';
 import { RoomLabel } from '@/features/landing/pages/sections/common/RoomLabel';
 import { FUTURE_PLANS_CONTENT, type FuturePlanId } from './content';
 
 /** Plans that are a door of their own; every other plan works in every room. */
-const ENTRANCES: readonly FuturePlanId[] = ['telegram'];
+const ENTRANCES: readonly FuturePlanId[] = ['telegram', 'whatsapp'];
 /** Dashed, as on an architect's plan: what is planned but not built. */
 const PLANNED_DASH = '4 3';
 /** A stretch of the front wall; as thick as the building's `border-4`. */
@@ -35,7 +36,7 @@ function Door({ name, planned }: { name: string; planned: boolean }) {
   );
 }
 
-/** The product as one building: the same rooms for everyone, entered by the site or Telegram. */
+/** The product as one building: the same rooms for everyone, entered by the site or a chat app. */
 export function FloorPlan({ locale, roomCount }: { locale: Locale; roomCount: number }) {
   const { floorPlan, plans } = FUTURE_PLANS_CONTENT[locale];
   const ids = Object.keys(plans) as FuturePlanId[];
@@ -51,10 +52,13 @@ export function FloorPlan({ locale, roomCount }: { locale: Locale; roomCount: nu
       <div aria-hidden="true">
         <div className="border-x-4 border-t-4 border-foreground">
           <div className="grid grid-cols-2 gap-[3px] bg-foreground pb-[3px] sm:grid-cols-4">
+            {/* The spaces keep the words apart for a text extractor; a grid ignores them. */}
             {Array.from({ length: roomCount }, (_, i) => (
-              <span key={i} className="min-h-16 bg-background p-3">
-                <RoomLabel locale={locale} number={i + 1} />
-              </span>
+              <Fragment key={i}>
+                <span className="min-h-16 bg-background p-3">
+                  <RoomLabel locale={locale} number={i + 1} />
+                </span>{' '}
+              </Fragment>
             ))}
           </div>
           <div className="bg-background px-3 pt-3 pb-16">
@@ -66,10 +70,12 @@ export function FloorPlan({ locale, roomCount }: { locale: Locale; roomCount: nu
         </div>
         <div className="flex">
           <span className={`${WALL} flex-1`} />
-          <Door name={floorPlan.website} planned={false} />
-          <span className={`${WALL} flex-[2]`} />
-          {entrances.map((title) => (
-            <Door key={title} name={title} planned />
+          <Door name={floorPlan.website} planned={false} /> <span className={`${WALL} flex-[2]`} />
+          {entrances.map((title, i) => (
+            <Fragment key={title}>
+              {i > 0 && <span className={`${WALL} w-12 shrink-0`} />}
+              <Door name={title} planned />{' '}
+            </Fragment>
           ))}
           <span className={`${WALL} flex-1`} />
         </div>
@@ -78,7 +84,7 @@ export function FloorPlan({ locale, roomCount }: { locale: Locale; roomCount: nu
         <span className="flex items-center gap-2">
           <span className={`${WALL} w-6`} aria-hidden="true" />
           {floorPlan.essentials}
-        </span>
+        </span>{' '}
         <span className="flex items-center gap-2">
           <span className="w-6 border-t-2 border-dashed border-foreground" aria-hidden="true" />
           {floorPlan.afterEssentials}
