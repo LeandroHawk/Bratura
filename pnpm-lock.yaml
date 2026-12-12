@@ -177,8 +177,8 @@ catalogs:
       specifier: 1.48.0
       version: 1.48.0
     convex-helpers:
-      specifier: 0.1.131
-      version: 0.1.131
+      specifier: 0.1.132
+      version: 0.1.132
     eslint:
       specifier: ^9.39.5
       version: 9.39.5
@@ -200,6 +200,10 @@ catalogs:
     zod:
       specifier: ^4.6.7
       version: 4.6.7
+
+overrides:
+  ws@>=8.0.0 <8.23.0: 8.23.0
+  cross-spawn@>=7.0.0 <7.1.1: 7.1.1
 
 importers:
 
@@ -277,7 +281,7 @@ importers:
         version: 1.48.0(react@19.3.1)
       convex-helpers:
         specifier: 'catalog:'
-        version: 0.1.131(convex@1.48.0(react@19.3.1))(react@19.3.1)(typescript@6.0.3)(zod@4.6.7)
+        version: 0.1.132(convex@1.48.0(react@19.3.1))(react@19.3.1)(typescript@6.0.3)(zod@4.6.7)
       unpdf:
         specifier: 2.1.0
         version: 2.1.0
@@ -320,7 +324,7 @@ importers:
         version: 1.48.0(react@19.3.1)
       convex-helpers:
         specifier: 'catalog:'
-        version: 0.1.131(convex@1.48.0(react@19.3.1))(react@19.3.1)(typescript@6.0.3)(zod@4.6.7)
+        version: 0.1.132(convex@1.48.0(react@19.3.1))(react@19.3.1)(typescript@6.0.3)(zod@4.6.7)
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -1526,8 +1530,8 @@ packages:
   convert-source-map@2.0.0:
     resolution: {integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==}
 
-  convex-helpers@0.1.131:
-    resolution: {integrity: sha512-3fTeyPEcL9YOYTPSIPJRMQNzamMRS7IMeqZoDXyt15BJT7JGqWOvVanVMG2CwPHhM/5wcmkqghjtA+AK5khAJA==}
+  convex-helpers@0.1.132:
+    resolution: {integrity: sha512-h5VZET4cGo7/gN0fkJCD8udIo7Eeks75XsiVyL09H+wK47KAEg1g0JthMYaUERyUfcIjXz9CYZZnipN1dkGPWQ==}
     hasBin: true
     peerDependencies:
       '@standard-schema/spec': ^1.0.0
@@ -1572,8 +1576,8 @@ packages:
       react:
         optional: true
 
-  cross-spawn@7.0.6:
-    resolution: {integrity: sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==}
+  cross-spawn@7.1.1:
+    resolution: {integrity: sha512-5C1f5EJPk6MZcJQRmWrfv8T5Vo+9H/OIZTOJdrTAZlmQDeMdmZxMQD6IHJMkvmF253SajbDvJ8UHJy3xjj9tyA==}
     engines: {node: '>= 8'}
 
   csstype@3.2.3:
@@ -2818,8 +2822,8 @@ packages:
     resolution: {integrity: sha512-BN22B5eaMMI9UMtjrGd5g5eCYPpCPDUy0FJXbYsaT5zYxjFOckS53SQDE3pWkVoWpHXVb3BrYcEN4Twa55B5cA==}
     engines: {node: '>=0.10.0'}
 
-  ws@8.21.0:
-    resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
+  ws@8.23.0:
+    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -3780,7 +3784,7 @@ snapshots:
 
   convert-source-map@2.0.0: {}
 
-  convex-helpers@0.1.131(convex@1.48.0(react@19.3.1))(react@19.3.1)(typescript@6.0.3)(zod@4.6.7):
+  convex-helpers@0.1.132(convex@1.48.0(react@19.3.1))(react@19.3.1)(typescript@6.0.3)(zod@4.6.7):
     dependencies:
       convex: 1.48.0(react@19.3.1)
     optionalDependencies:
@@ -3796,14 +3800,14 @@ snapshots:
     dependencies:
       esbuild: 0.27.0
       prettier: 3.9.10
-      ws: 8.21.0
+      ws: 8.23.0
     optionalDependencies:
       react: 19.3.1
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
 
-  cross-spawn@7.0.6:
+  cross-spawn@7.1.1:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
@@ -4186,7 +4190,7 @@ snapshots:
       '@types/estree': 1.0.10
       ajv: 6.15.0
       chalk: 4.1.2
-      cross-spawn: 7.0.6
+      cross-spawn: 7.1.1
       debug: 4.4.3(supports-color@7.2.0)
       escape-string-regexp: 4.0.0
       eslint-scope: 8.4.0
@@ -5293,7 +5297,7 @@ snapshots:
 
   word-wrap@1.2.5: {}
 
-  ws@8.21.0: {}
+  ws@8.23.0: {}
 
   yallist@3.1.1: {}
 
