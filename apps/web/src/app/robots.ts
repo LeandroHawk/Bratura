@@ -1,19 +1,14 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/features/common/config/site';
 
-// AI crawlers stay out until the team decides (docs/product.md, Open); search engines stay in.
-const AI_CRAWLERS = [
+// Crawlers that collect pages to train models stay out (docs/product.md). The ones that fetch a
+// page to answer someone's question, with a link back, are allowed like a search engine.
+const AI_TRAINING_CRAWLERS = [
   'GPTBot',
-  'OAI-SearchBot',
-  'ChatGPT-User',
   'ClaudeBot',
-  'Claude-User',
-  'Claude-SearchBot',
   'anthropic-ai',
   'Google-Extended',
   'Applebot-Extended',
-  'PerplexityBot',
-  'Perplexity-User',
   'CCBot',
   'Bytespider',
   'meta-externalagent',
@@ -23,7 +18,7 @@ const AI_CRAWLERS = [
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: AI_CRAWLERS, disallow: '/' },
+      { userAgent: AI_TRAINING_CRAWLERS, disallow: '/' },
       { userAgent: '*', allow: '/' },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

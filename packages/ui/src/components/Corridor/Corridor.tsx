@@ -59,7 +59,7 @@ export function CorridorDoor({
         </span>
       </span>
       <span className="bt-door-label">
-        <span className="bt-door-caption walnut-plaque">{caption}</span>
+        <span className="bt-door-caption walnut-plaque">{caption}</span>{' '}
         <span className="bt-door-name">{children}</span>
       </span>
     </li>

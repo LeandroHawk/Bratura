@@ -18,6 +18,7 @@ import { SECTION_IDS } from '@/features/landing/pages/sections/common/sectionIds
 import { titleIdFromSectionId } from '@/features/landing/pages/sections/common/titleIdFromSectionId';
 import { RUBBER_STAMP_CLASS_NAME } from '@/features/landing/pages/sections/common/rubberStampClassName';
 import { RoomUnderRestoration } from '@/features/common/components/restoration/RoomUnderRestoration';
+import { callTitleLanguageFromOfficialUrl } from './callTitleLanguage';
 import { CALL_HIGHLIGHTS_CONTENT } from './content';
 
 /** Seconds the landing keeps its highlights; the page's `revalidate` must be the same number. */
@@ -105,10 +106,16 @@ function HighlightList({ locale, calls }: { locale: Locale; calls: CallNoticeHig
           <Roll edge="bottom" />
           <BoardPin index={index} />
           <Stamp call={call} locale={locale} />
-          <h3 className="font-display text-base leading-snug font-bold" lang="pt-BR">
+          <h3
+            className="font-display text-base leading-snug font-bold"
+            lang={callTitleLanguageFromOfficialUrl(call.officialUrl)}
+          >
             {call.title}
           </h3>
-          <p lang="pt-BR" className="text-small text-muted-foreground">
+          <p
+            lang={callTitleLanguageFromOfficialUrl(call.officialUrl)}
+            className="text-small text-muted-foreground"
+          >
             {call.organizer}
           </p>
           {call.registrationCloses && (

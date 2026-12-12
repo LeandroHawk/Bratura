@@ -11,6 +11,7 @@ app/
     page.tsx                 → features/landing
     design/page.tsx          → features/styleguide (both locales, noindex)
     cadastro/  entrar/       → features/account (sign-up, sign-in)
+    organizacoes/            → features/organizations (plans for organizations)
     portfolio/               → features/portfolio (signed-in, noindex)
     compatibilidade/  editais/   → features/call-notices (signed-in, noindex)
     opengraph-image.tsx      → share-art/share-card (one card per locale)

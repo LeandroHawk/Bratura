@@ -64,11 +64,11 @@ export function MuseumMap({
           <span className="bt-map-number" aria-hidden="true">
             {plaque.number}
           </span>
-        )}
+        )}{' '}
         <span className="bt-map-room-name">
-          <span className="bt-map-caption">{plaque.caption}</span>
+          <span className="bt-map-caption">{plaque.caption}</span>{' '}
           <span className="bt-map-name">{plaque.name}</span>
-        </span>
+        </span>{' '}
         <span className="bt-map-open">
           <svg className="bt-map-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2Z" />
@@ -139,8 +139,8 @@ export function MuseumMapRoom({
   return (
     <li className={`bt-map-room ${current ? 'is-current' : ''}`}>
       <span className="bt-map-room-label">
-        <span className="bt-map-room-caption">{caption}</span>
-        <span className="bt-map-room-title">{children}</span>
+        <span className="bt-map-room-caption">{caption}</span>{' '}
+        <span className="bt-map-room-title">{children}</span>{' '}
         {current && (
           <span className="bt-map-here" aria-hidden="true">
             <svg viewBox="0 0 12 16" className="bt-map-pin" aria-hidden="true">

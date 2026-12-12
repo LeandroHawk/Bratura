@@ -4,7 +4,7 @@ const ptBR = {
   title: 'Entre no seu portfólio',
   lead: 'Organize seu portfólio e confira os requisitos nos detalhes de cada edital.',
   demoNotice:
-    'Demonstração até 30/11: não há senha nem conta de verdade. O cadastro fica só no navegador em que foi feito e é apagado quando você sai.',
+    'É uma demonstração: não há senha nem conta de verdade. O cadastro fica só no navegador em que foi feito e é apagado quando você sai.',
   email: 'E-mail do cadastro deste navegador',
   emailHint: 'Sem senha: o e-mail só encontra o cadastro de demonstração guardado aqui.',
   submit: 'Entrar',
@@ -27,7 +27,7 @@ export const SIGN_IN_FORM_CONTENT: Record<Locale, typeof ptBR> = {
     title: 'Sign in to your portfolio',
     lead: 'Organize your portfolio and check the requirements in each call’s details.',
     demoNotice:
-      'Demo until 30/11: there is no password and no real account. An account lives only in the browser where it was created and is erased when you sign out.',
+      'This is a demo: there is no password and no real account. An account lives only in the browser where it was created and is erased when you sign out.',
     email: 'E-mail of this browser’s account',
     emailHint: 'No password: the e-mail only finds the demo account kept here.',
     submit: 'Sign in',

@@ -7,7 +7,7 @@ import { WallLabel } from '@/features/landing/pages/sections/common/WallLabel';
 import { FUTURE_PLANS_CONTENT } from './content';
 import { FloorPlan } from './FloorPlan';
 
-/** Planned features, drawn as a floor plan: one building, two entrances. */
+/** Planned features, drawn as a floor plan: one building, several entrances. */
 export function FuturePlans({ locale, roomCount }: { locale: Locale; roomCount: number }) {
   const content = FUTURE_PLANS_CONTENT[locale];
   return (

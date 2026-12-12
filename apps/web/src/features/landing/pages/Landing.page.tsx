@@ -2,6 +2,7 @@ import type { Locale } from '@bratura/shared/primitives/external/locale/enum';
 import { PageShell } from '@/features/common/components/layout/PageShell';
 import { WebApplicationJsonLd } from './LandingJsonLd';
 import { BusinessModel } from './sections/business-model/BusinessModel';
+import { FirstTesters } from './sections/first-testers/FirstTesters';
 import { FuturePlans } from './sections/future-plans/FuturePlans';
 import { Hero } from './sections/hero/Hero';
 import { HOW_IT_WORKS_CONTENT } from './sections/how-it-works/content';
@@ -14,6 +15,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
     <PageShell locale={locale} path="/">
       <WebApplicationJsonLd locale={locale} />
       <Hero locale={locale} />
+      <FirstTesters locale={locale} />
       <CallHighlights locale={locale} />
       <HowItWorks locale={locale} />
       <WhyItMatters locale={locale} />

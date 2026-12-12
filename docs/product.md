@@ -100,9 +100,11 @@ Product ideas from anyone are welcome here. Open now:
 - The logo slogan "o seu país com mais cultura" versus the video's closing line ("Bratura. O
   dinheiro da cultura chegando em quem cria."): one, the other, or both?
 - A Telegram account as the identity, without a password (`docs/integrations/telegram.md`).
-- **AI crawlers**: blocked in `robots.txt` for now (2026-11-13), search engines allowed. Open:
-  being found by AI search (ChatGPT, Perplexity, Claude) versus being used for training; the two can
-  be split per crawler.
+- **AI crawlers**: split per crawler since 2026-12-12 (the final's site review asked for it):
+  crawlers that collect pages for training (GPTBot, ClaudeBot, Google-Extended, CCBot…) stay
+  blocked in `robots.txt`; the ones that fetch a page to answer someone, with a link back
+  (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User), are
+  allowed like search engines, and `/llms.txt` describes the site for them.
 - **How coverage scales after the competition** (2026-11-15). Today each source is measured and
   registered by hand (robots, terms, reader mode, one PR): right until the 30/11 demo, as mapping
   is done once. At company scale, in order of reach: (1) **integrations that cover many cities**:

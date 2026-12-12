@@ -6,7 +6,7 @@ import type { Locale } from '@bratura/shared/primitives/external/locale/enum';
  */
 const ptBR = {
   title: 'Outras formas de visitar',
-  lead: 'Planejado para depois do essencial, se o prazo da maratona permitir.',
+  lead: 'Em breve, nas mesmas salas.',
   floorPlan: {
     label: (inEveryRoom: string, entrances: string) =>
       `Planta do Bratura: ${inEveryRoom} em todas as salas. Entradas: ${entrances}.`,
@@ -29,7 +29,12 @@ const ptBR = {
     telegram: {
       title: 'Telegram',
       medium: 'O mesmo Bratura, numa conversa com o nosso robô',
-      text: 'Com o acervo já montado no site, receba pelo Telegram o aviso de um edital novo em que você é apto, do que falta para outro e do prazo chegando, com o link para o site.',
+      text: 'Com o acervo já montado no site, receba pelo Telegram o aviso de um edital novo em que você é apto, do que falta para outro e do prazo chegando, com o link para o site. O envio já existe; o que dispara cada aviso e o robô que responde vêm em breve.',
+    },
+    whatsapp: {
+      title: 'WhatsApp',
+      medium: 'No aplicativo que quase todo mundo já usa',
+      text: 'Os mesmos avisos do Telegram pelo WhatsApp e, depois, mandar fotos e áudios para o acervo por ali, sem precisar abrir o site.',
     },
   },
 };
@@ -40,7 +45,7 @@ export const FUTURE_PLANS_CONTENT: Record<Locale, typeof ptBR> = {
   'pt-BR': ptBR,
   en: {
     title: 'Other ways to visit',
-    lead: 'Planned after the essentials, if the hackathon deadline allows.',
+    lead: 'Coming soon, in the same rooms.',
     floorPlan: {
       label: (inEveryRoom, entrances) =>
         `Floor plan of Bratura: ${inEveryRoom} in every room. Entrances: ${entrances}.`,
@@ -63,7 +68,12 @@ export const FUTURE_PLANS_CONTENT: Record<Locale, typeof ptBR> = {
       telegram: {
         title: 'Telegram',
         medium: 'The same Bratura, in a chat with our bot',
-        text: 'Once your portfolio is set up on the site, get on Telegram the alert of a new call you are eligible for, of what another one is missing and of a deadline coming, with the link to the site.',
+        text: 'Once your portfolio is set up on the site, get on Telegram the alert of a new call you are eligible for, of what another one is missing and of a deadline coming, with the link to the site. Sending already works; what triggers each alert and the bot that answers come soon.',
+      },
+      whatsapp: {
+        title: 'WhatsApp',
+        medium: 'In the app almost everyone already uses',
+        text: 'The same alerts as Telegram, on WhatsApp, and later sending photos and audio to your portfolio from there, without opening the site.',
       },
     },
   },

@@ -9,7 +9,8 @@ function webApplicationFromLocale(locale: Locale) {
     '@type': 'WebApplication',
     name: 'Bratura',
     alternateName: SITE_SLOGAN[locale],
-    url: `${SITE_URL}${localizedPathFromLocale(locale, '/')}`,
+    // The same URL as the canonical: the home is the bare origin, no trailing slash.
+    url: new URL(localizedPathFromLocale(locale, '/'), SITE_URL).href.replace(/\/$/, ''),
     description: SITE_DESCRIPTION[locale],
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Web',

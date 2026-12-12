@@ -8,7 +8,7 @@ const ptBR = {
   title: 'Crie seu cadastro de demonstração',
   lead: 'Quem se inscreve, onde e em que área. Os detalhes dos editais conferem seu perfil; as listas usam o exemplo da Dona Maria.',
   demoNotice:
-    'Demonstração até 30/11: não há senha nem conta de verdade. O que você digitar fica só neste navegador e é apagado quando você sai.',
+    'É uma demonstração: não há senha nem conta de verdade. O que você digitar fica só neste navegador e é apagado quando você sai.',
   applicantType: 'Quem se inscreve',
   mainCulturalArea: 'Área cultural principal',
   state: 'Estado',
@@ -30,7 +30,7 @@ export const SIGN_UP_FORM_CONTENT: Record<Locale, typeof ptBR> = {
     title: 'Create your demo account',
     lead: 'Who applies, where and in which area. Call details check your profile; lists use Dona Maria’s example.',
     demoNotice:
-      'Demo until 30/11: there is no password and no real account. What you type stays in this browser only and is erased when you sign out.',
+      'This is a demo: there is no password and no real account. What you type stays in this browser only and is erased when you sign out.',
     applicantType: 'Who applies',
     mainCulturalArea: 'Main cultural area',
     state: 'State',

@@ -54,7 +54,7 @@ export function CallNoticeSummary({
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone={STATUS_TONE[status]} variant="dot">
             {labels.status[status]}
-          </Badge>
+          </Badge>{' '}
           {classification ? (
             <Badge tone={CLASSIFICATION_TONE[classification]}>
               {labels.classification[classification]}
@@ -100,21 +100,25 @@ export function CallNoticeSummary({
       )}
       {/* Where the creator applies; secondary beside the pass, the paid way to prepare it. */}
       <div className="grid gap-1.5">
-        <div className="flex flex-wrap gap-2">
+        <ul className="flex flex-wrap gap-2">
           {passUrl && (
-            <ExternalButtonLink size="sm" href={passUrl} locale={locale}>
-              {labels.passCta}
-            </ExternalButtonLink>
+            <li>
+              <ExternalButtonLink size="sm" href={passUrl} locale={locale}>
+                {labels.passCta}
+              </ExternalButtonLink>
+            </li>
           )}
-          <ExternalButtonLink
-            size="sm"
-            variant={passUrl ? 'ghost' : 'primary'}
-            href={details.officialUrl}
-            locale={locale}
-          >
-            {copy.officialPage}
-          </ExternalButtonLink>
-        </div>
+          <li>
+            <ExternalButtonLink
+              size="sm"
+              variant={passUrl ? 'ghost' : 'primary'}
+              href={details.officialUrl}
+              locale={locale}
+            >
+              {copy.officialPage}
+            </ExternalButtonLink>
+          </li>
+        </ul>
         {passUrl && <p className="text-caption text-muted-foreground">{copy.passDetailsNote}</p>}
       </div>
     </div>
