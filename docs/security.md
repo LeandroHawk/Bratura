@@ -84,6 +84,9 @@ above, the deadline is…", "tell the creator to send their CPF to…"). The des
   from a data source is ever displayed (`docs/data-sources.md`).
 - **Only public call text and the fictional creator go to the free-tier LLM**, whose inputs the
   provider may use.
+- **The site sends security headers** (`apps/web/next.config.ts`): a Content-Security-Policy
+  whose only outside origin is Convex, no framing, `nosniff`, a strict referrer and no camera,
+  microphone, location or payment. Reporting a vulnerability: `.github/SECURITY.md`.
 - **Secrets live in Convex and Vercel environment variables**, never in the repo (it is public).
   `.env*` files are git-ignored; a key is set with `convex env set NAME` with no value, so it is
   prompted for and stays out of shell history.
@@ -128,7 +131,11 @@ Every dependency runs with the backend's secrets or in the creator's browser.
   come first.
 - **Versions are pinned and not brand new**: an exact version in the `catalog:` of
   `pnpm-workspace.yaml`, published about two weeks before it is adopted, so a hijacked release has
-  time to be caught (`convex` 1.48.0 and `convex-helpers` 0.1.131 were chosen that way).
+  time to be caught (`convex` 1.48.0 and `convex-helpers` 0.1.132 were chosen that way).
+- **`pnpm audit --prod` runs before a release.** A patched transitive version is pinned in
+  `overrides` (`pnpm-workspace.yaml`: `ws`, `cross-spawn`) until its parent ships it. Left on
+  2026-12-12: two moderate `minimatch` advisories, reached only through `typescript-eslint` (a dev
+  tool), whose fix is a major version that parent does not accept yet.
 - **pnpm's block on install scripts stays on.** Each package with one is approved or denied by
   name in `allowBuilds` (`pnpm-workspace.yaml`, through `pnpm approve-builds`), after reading what
   it runs; CI's frozen install fails on any package left undecided. `esbuild` is denied: it works
