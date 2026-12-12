@@ -79,6 +79,21 @@ describe('with a backend', () => {
     ).toHaveLength(2);
   });
 
+  test("a call's title and organizer carry its source's language", async () => {
+    const html = await highlightsOf([
+      call({}),
+      call({
+        callNoticeId: 'j57b4wwwc3e9bk2fvzydb1yy998jgs5r' as CallNoticeHighlight['callNoticeId'],
+        title: 'Open Call Arcus',
+        organizer: 'TransArtists — open calls for artist residencies',
+        officialUrl: 'https://www.transartists.org/en/news/open-call-arcus',
+      }),
+    ]);
+    expect(html).toMatch(/<h3[^>]*lang="pt-BR"[^>]*>EDITAL DE FOMENTO ÀS ARTES</);
+    expect(html).toMatch(/<h3[^>]*lang="en"[^>]*>Open Call Arcus</);
+    expect(html).toMatch(/<p[^>]*lang="en"[^>]*>TransArtists/);
+  });
+
   test('a call closing soon is stamped so, even when it is also new', async () => {
     const html = await highlightsOf([call({ closesSoon: true, isNew: true })]);
     expect(html).toContain(CALL_NOTICE_FLAG_LABELS['pt-BR'].closesSoon);

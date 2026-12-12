@@ -45,7 +45,7 @@ export function Ticket({
         <p className="grid">
           <span className="font-body text-xs tracking-[0.1em] text-ticket-muted uppercase">
             {tickets.admits}
-          </span>
+          </span>{' '}
           <span className={`font-display text-2xl leading-tight font-bold ${accent}`}>
             {side.label}
           </span>
@@ -68,7 +68,7 @@ export function Ticket({
       <div className="@container relative grid content-start gap-3 border-l-2 border-dashed border-ticket-edge p-5">
         {side.stub.map((line) => (
           <p key={line.label} className="grid">
-            <span className={LABEL}>{line.label}</span>
+            <span className={LABEL}>{line.label}</span>{' '}
             <span className="text-small font-semibold">{line.value}</span>
           </p>
         ))}

@@ -20,18 +20,16 @@ export function ExampleCall({ locale }: { locale: Locale }) {
         <p className="text-sm text-muted-foreground">{content.issuer}</p>
       </div>
       <div className="flex flex-wrap gap-2">
-        <Badge tone="open">{content.open}</Badge>
-        <Badge tone="soon">{content.soon}</Badge>
+        <Badge tone="open">{content.open}</Badge> <Badge tone="soon">{content.soon}</Badge>{' '}
         <Badge tone="missing">{content.missingBadge}</Badge>
       </div>
       <ul className="grid gap-3 border-t border-border pt-4 text-small">
         <li className="flex items-center justify-between gap-4">
-          <span>{content.photos}</span>
-          <span className="font-semibold">{content.photosCount}</span>
+          <span>{content.photos}</span> <span className="font-semibold">{content.photosCount}</span>
         </li>
         <li className="grid gap-2">
           <span className="flex items-center justify-between gap-4">
-            <span>{content.yearsActive}</span>
+            <span>{content.yearsActive}</span>{' '}
             <span className="font-semibold">{content.yearsActiveCount}</span>
           </span>
           {/* The text above already says 2 of 3; the bar is decoration. */}
@@ -40,7 +38,7 @@ export function ExampleCall({ locale }: { locale: Locale }) {
           </span>
         </li>
         <li className="flex items-center justify-between gap-4">
-          <span>{content.meiCertificate}</span>
+          <span>{content.meiCertificate}</span>{' '}
           <span className="font-semibold text-status-missing">{content.missing}</span>
         </li>
       </ul>
